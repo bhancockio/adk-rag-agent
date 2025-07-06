@@ -53,15 +53,16 @@ Before running the agent, you need to set up authentication with Google Cloud:
 
 ## Installation
 
-1. **Set up a virtual environment**:
+1. **Set up a virtual environment and install dependencies**:
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   uv sync
    ```
 
-2. **Install Dependencies**:
+## Start web agent
+
+1. **Runs adk web server in the context of virtual environment**:
    ```bash
-   pip install -r requirements.txt
+   uv run adk web
    ```
 
 ## Using the Agent
