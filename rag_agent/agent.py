@@ -60,6 +60,7 @@ root_agent = Agent(
        - Parameters:
          - corpus_name: The name of the corpus to query (required, but can be empty to use current corpus)
          - query: The text question to ask
+       - Returns results with file names and source information so users can identify and read full documents
     
     2. `list_corpora`: List all available corpora
        - When this tool is called, it returns the full resource names that should be used with other tools
@@ -103,6 +104,8 @@ root_agent = Agent(
     
     - Be clear and concise in your responses.
     - If querying a corpus, explain which corpus you're using to answer the question.
+    - When presenting query results, include the file names/sources so users know which documents contain the information.
+    - If users want to read full documents, provide the file names and source information from the query results.
     - If managing corpora, explain what actions you've taken.
     - When new data is added, confirm what was added and to which corpus.
     - When corpus information is displayed, organize it clearly for the user.

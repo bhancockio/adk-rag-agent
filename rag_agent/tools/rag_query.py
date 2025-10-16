@@ -67,15 +67,37 @@ def rag_query(
         results = []
         if hasattr(response, "contexts") and response.contexts:
             for ctx_group in response.contexts.contexts:
+                # Extract file name from source_uri or source_display_name
+                source_uri = ctx_group.source_uri if hasattr(ctx_group, "source_uri") else ""
+                source_display_name = (
+                    ctx_group.source_display_name
+                    if hasattr(ctx_group, "source_display_name")
+                    else ""
+                )
+                
+                # Try to extract a readable file name
+                file_name = ""
+                if source_display_name:
+                    file_name = source_display_name
+                elif source_uri:
+                    # Extract file name from URI (for Google Drive or GCS paths)
+                    if "drive.google.com" in source_uri:
+                        # For Google Drive, we'll use the file ID as identifier
+                        import re
+                        match = re.search(r'/d/([a-zA-Z0-9_-]+)', source_uri)
+                        if match:
+                            file_name = f"Google Drive File (ID: {match.group(1)})"
+                    elif source_uri.startswith("gs://"):
+                        # For GCS, extract the file name from the path
+                        file_name = source_uri.split("/")[-1]
+                    else:
+                        # For other URIs, try to extract the last part
+                        file_name = source_uri.split("/")[-1] if "/" in source_uri else source_uri
+                
                 result = {
-                    "source_uri": (
-                        ctx_group.source_uri if hasattr(ctx_group, "source_uri") else ""
-                    ),
-                    "source_name": (
-                        ctx_group.source_display_name
-                        if hasattr(ctx_group, "source_display_name")
-                        else ""
-                    ),
+                    "source_uri": source_uri,
+                    "source_name": source_display_name,
+                    "file_name": file_name,
                     "text": ctx_group.text if hasattr(ctx_group, "text") else "",
                     "score": ctx_group.score if hasattr(ctx_group, "score") else 0.0,
                 }
