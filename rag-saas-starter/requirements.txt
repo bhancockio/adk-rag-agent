@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+gunicorn
+google-adk
+google-cloud-aiplatform
+google-genai
+python-dotenv
+
+# billing / storage (swap for production)
+redis
+google-cloud-firestore
+pydantic
+
+# optional extras
+stripe          # payments
+redis           # usage counters
